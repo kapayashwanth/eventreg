@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register for the Tech Innovation Summit 2026 — an exclusive event for students of CSE, AID, and ECE departments." />
+  <title>Tech Innovation Summit 2026 — Event Registration</title>
+
+  <!-- ============================================================
+       STYLES
+       ============================================================ -->
+  <style>
+    /* ---------- Reset & Base ---------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Claude is Anthropic's custom typeface. Since it is not publicly
+       distributed, we approximate its clean, modern look with a fallback
+       stack of well-designed sans-serif fonts. */
+    :root {
+      --color-bg: #F5F0E6;
+      --color-text: #000000;
+      --color-accent: #1a1a1a;
+      --color-muted: #5a5a5a;
+      --color-card: #ffffff;
+      --color-border: #e3ddd0;
+      --color-input-bg: #fafaf7;
+      --color-focus: #2a2a2a;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --transition: 0.25s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                   Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    /* ---------- Layout ---------- */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Header / Event Info ---------- */
+    .event-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .event-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .event-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--color-text);
+    }
+
+    .event-description {
+      font-size: 1.05rem;
+      color: var(--color-muted);
+      max-width: 540px;
+      margin: 0 auto 2rem;
+    }
+
+    .event-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-item {
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    /* ---------- Registration Card ---------- */
+    .registration-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow-md);
+      margin-top: 1.5rem;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .form-subtitle {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* ---------- Form ---------- */
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--color-text);
+    }
+
+    .required-mark {
+      color: #c0392b;
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--color-text);
+      background-color: var(--color-input-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition), box-shadow var(--transition),
+                  background-color var(--transition);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.5' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-input:hover,
+    .form-select:hover {
+      border-color: #b8b0a0;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--color-focus);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-input::placeholder {
+      color: #a8a8a8;
+    }
+
+    /* ---------- Submit Button ---------- */
+    .submit-button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-family: inherit;
+      color: #ffffff;
+      background-color: var(--color-text);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition),
+                  box-shadow var(--transition);
+    }
+
+    .submit-button:hover {
+      background-color: #2a2a2a;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .submit-button:active {
+      transform: translateY(0);
+    }
+
+    .submit-button:focus-visible {
+      outline: 3px solid #2a2a2a;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Footer ---------- */
+    .page-footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    /* ---------- Responsive Tweaks ---------- */
+    @media (max-width: 480px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+      .event-meta {
+        padding: 1.25rem;
+      }
+      .registration-card {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    /* ---------- Accessibility ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- ============================================================
+         EVENT HEADER
+         ============================================================ -->
+    <header class="event-header">
+      <span class="event-eyebrow">Student Event · 2026</span>
+      <h1 class="event-title">Tech Innovation Summit 2026</h1>
+      <p class="event-description">
+        A one-day gathering of bright minds exploring the frontiers of
+        artificial intelligence, embedded systems, and modern software
+        engineering. Join us for talks, workshops, and networking.
+      </p>
+
+      <!-- Event details card -->
+      <section class="event-meta" aria-label="Event details">
+        <div class="meta-item">
+          <div class="meta-label">Date</div>
+          <div class="meta-value">June 28, 2026</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Time</div>
+          <div class="meta-value">10:00 AM – 5:00 PM</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Venue</div>
+          <div class="meta-value">Main Auditorium</div>
+        </div>
+      </section>
+    </header>
+
+    <!-- ============================================================
+         REGISTRATION FORM (Netlify Forms)
+         ============================================================ -->
+    <section class="registration-card">
+      <h2 class="form-title">Register Now</h2>
+      <p class="form-subtitle">
+        Fill in your details below to reserve your seat.
+      </p>
+
+      <!--
+        Netlify Forms integration:
+        - method="POST"            : posts the form data
+        - data-netlify="true"      : tells Netlify to detect & process this form
+        - hidden form-name input   : identifies the form in the Netlify dashboard
+      -->
+      <form
+        name="event-registration"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        novalidate
+      >
+        <!-- Required hidden input for Netlify -->
+        <input type="hidden" name="form-name" value="event-registration" />
+
+        <!-- Honeypot field for spam bots (hidden from real users) -->
+        <p style="display: none;">
+          <label>Don't fill this out if you're human:
+            <input name="bot-field" />
+          </label>
+        </p>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label class="form-label" for="name">
+            Full Name <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="text"
+            id="name"
+            name="name"
+            placeholder="e.g. Aarav Sharma"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <!-- Roll Number -->
+        <div class="form-group">
+          <label class="form-label" for="rollNumber">
+            Roll Number <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="form-input"
+            type="text"
+            id="rollNumber"
+            name="rollNumber"
+            placeholder="e.g. CS2026AID042"
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Department -->
+        <div class="form-group">
+          <label class="form-label" for="department">
+            Department <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <select
+            class="form-select"
+            id="department"
+            name="department"
+            required
+          >
+            <option value="" disabled selected>Select your department</option>
+            <option value="CSE">CSE</option>
+            <option value="AID">AID</option>
+            <option value="ECE">ECE</option>
+          </select>
+        </div>
+
+        <!-- Year -->
+        <div class="form-group">
+          <label class="form-label" for="year">
+            Year <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <select
+            class="form-select"
+            id="year"
+            name="year"
+            required
+          >
+            <option value="" disabled selected>Select your year</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+
+        <!-- Section (dynamically populated based on department) -->
+        <div class="form-group">
+          <label class="form-label" for="section">
+            Section <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <select
+            class="form-select"
+            id="section"
+            name="section"
+            required
+            disabled
+          >
+            <option value="" disabled selected>Select department first</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-button">Register Now</button>
+      </form>
+    </section>
+
+    <footer class="page-footer">
+      <p>© 2026 Tech Innovation Summit. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       JAVASCRIPT — Dynamic Section Dropdown
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------- Configuration: section options per department --------
+      const SECTIONS = {
+        CSE: ['CSE A', 'CSE B', 'CSE C'],
+        AID: ['No Section'],
+        ECE: ['No Section'],
+      };
+
+      // -------- Cache DOM elements --------
+      const departmentEl = document.getElementById('department');
+      const sectionEl    = document.getElementById('section');
+
+      /**
+       * Populate the section dropdown based on the chosen department.
+       * For AID / ECE, the only option "No Section" is auto-selected.
+       * For CSE, the user picks from CSE A / B / C.
+       */
+      function updateSections() {
+        const dept = departmentEl.value;
+
+        // Reset the section field
+        sectionEl.innerHTML = '';
+
+        if (!dept) {
+          // No department chosen — disable and show prompt
+          sectionEl.disabled = true;
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.disabled = true;
+          placeholder.selected = true;
+          placeholder.textContent = 'Select department first';
+          sectionEl.appendChild(placeholder);
+          return;
+        }
+
+        const options = SECTIONS[dept] || [];
+        sectionEl.disabled = false;
+
+        options.forEach((label, index) => {
+          const opt = document.createElement('option');
+          opt.value = label;
+          opt.textContent = label;
+
+          // Auto-select the first (and only) option for AID / ECE
+          if (index === 0) {
+            opt.selected = true;
+          }
+
+          sectionEl.appendChild(opt);
+        });
+      }
+
+      // -------- Wire up event listener --------
+      departmentEl.addEventListener('change', updateSections);
+
+      // -------- Initialise on page load --------
+      updateSections();
+    })();
+  </script>
+</body>
+</html>
